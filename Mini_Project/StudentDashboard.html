@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management Dashboard</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+<div id="dashboard">
+
+    <header id="header">
+        <h1>🎓 STUDENT HUB</h1>
+        <p>Student Management Dashboard</p>
+    </header>
+
+    <main id="main">
+
+        <h2 id="welcome">Welcome to Student Management</h2>
+        <p>Manage your student records in one place.</p>
+
+        <div id="stats">
+            <div class="stat">
+                <h3>Total Students</h3>
+                <h1 id="count">0</h1>
+            </div>
+        </div>
+
+        <section id="formSection">
+            <h2>➕ Register New Student</h2>
+
+            <form id="studentForm">
+                <p>Student Name</p>
+                <input type="text" id="studentName"
+                       placeholder="Enter full name">
+
+                <p>Email Address</p>
+                <input type="text" id="studentEmail"
+                       placeholder="Enter email address">
+
+                <br><br>
+
+                <button type="submit" id="addButton">
+                    ADD STUDENT
+                </button>
+
+                <button type="reset" id="clearButton">
+                    CLEAR
+                </button>
+            </form>
+
+            <p id="message">Ready to register students!</p>
+        </section>
+
+        <section id="recordsSection">
+            <h2>📋 Student Directory</h2>
+
+            <button id="toggleButton">HIDE RECORDS</button>
+
+            <div id="studentList">
+                <h3 id="emptyMessage">No students registered yet.</h3>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="footer">
+        <p>STUDENT HUB | Powered by jQuery</p>
+    </footer>
+
+</div>
+
+<script>
+$(document).ready(function() {
+
+    // Main dashboard design using jQuery
+    $("body").css({
+        "margin": "0",
+        "background": "#eef2ff",
+        "font-family": "Arial, sans-serif",
+        "color": "#26324a"
+    });
+
+    $("#dashboard").css({
+        "width": "85%",
+        "max-width": "1000px",
+        "margin": "30px auto",
+        "background": "white",
+        "border-radius": "18px",
+        "overflow": "hidden",
+        "box-shadow": "0 8px 30px rgba(0,0,0,0.12)"
+    });
+
+    $("#header").css({
+        "background": "linear-gradient(120deg, #4338ca, #7c3aed)",
+        "color": "white",
+        "padding": "25px",
+        "text-align": "center"
+    });
+
+    $("#header h1").css({
+        "font-size": "32px",
+        "letter-spacing": "3px",
+        "margin": "5px"
+    });
+
+    $("#header p").css({
+        "font-size": "15px",
+        "opacity": "0.9"
+    });
+
+    $("#main").css({
+        "padding": "30px"
+    });
+
+    $("#welcome").css({
+        "color": "#4338ca",
+        "font-size": "25px"
+    });
+
+    $("#stats").css({
+        "margin": "25px 0"
+    });
+
+    $(".stat").css({
+        "background": "linear-gradient(120deg, #06b6d4, #2563eb)",
+        "color": "white",
+        "padding": "18px",
+        "border-radius": "12px",
+        "width": "220px",
+        "text-align": "center"
+    });
+
+    $(".stat h1").css({
+        "font-size": "38px",
+        "margin": "5px"
+    });
+
+    $("#formSection, #recordsSection").css({
+        "background": "#f8fafc",
+        "padding": "22px",
+        "margin-top": "25px",
+        "border-radius": "12px",
+        "border": "1px solid #e2e8f0"
+    });
+
+    $("#formSection h2, #recordsSection h2").css({
+        "color": "#4338ca",
+        "border-bottom": "2px solid #ddd6fe",
+        "padding-bottom": "12px"
+    });
+
+    $("input").css({
+        "width": "90%",
+        "max-width": "450px",
+        "padding": "12px",
+        "border": "1px solid #cbd5e1",
+        "border-radius": "7px",
+        "font-size": "15px",
+        "outline": "none"
+    });
+
+    $("input").focus(function() {
+        $(this).css({
+            "border": "2px solid #6366f1",
+            "background": "#eef2ff"
+        });
+    });
+
+    $("input").blur(function() {
+        $(this).css({
+            "border": "1px solid #cbd5e1",
+            "background": "white"
+        });
+    });
+
+    $("button").css({
+        "padding": "11px 18px",
+        "border": "none",
+        "border-radius": "7px",
+        "cursor": "pointer",
+        "font-weight": "bold",
+        "margin": "5px"
+    });
+
+    $("#addButton").css({
+        "background": "#4f46e5",
+        "color": "white"
+    });
+
+    $("#clearButton").css({
+        "background": "#e2e8f0",
+        "color": "#334155"
+    });
+
+    $("#toggleButton").css({
+        "background": "#0891b2",
+        "color": "white"
+    });
+
+    $("#message").css({
+        "padding": "12px",
+        "background": "#e0e7ff",
+        "color": "#3730a3",
+        "border-radius": "7px"
+    });
+
+    $("#footer").css({
+        "background": "#1e1b4b",
+        "color": "white",
+        "padding": "15px",
+        "text-align": "center",
+        "font-size": "13px"
+    });
+
+    // Button hover effects
+    $("button").hover(
+        function() {
+            $(this).fadeTo(150, 0.75);
+        },
+        function() {
+            $(this).fadeTo(150, 1);
+        }
+    );
+
+    // Form submission and validation
+    $("#studentForm").submit(function(event) {
+        event.preventDefault();
+
+        let name = $("#studentName").val().trim();
+        let email = $("#studentEmail").val().trim();
+
+        if (name === "" || email === "") {
+            showMessage("Please fill in both fields.", "#fee2e2", "#991b1b");
+            return;
+        }
+
+        let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!pattern.test(email)) {
+            showMessage("Please enter a valid email.", "#fee2e2", "#991b1b");
+            return;
+        }
+
+        let record = $("<div>");
+
+        record.addClass("student");
+
+        let heading = $("<h3>").text(name);
+        let details = $("<p>").text("✉ " + email);
+
+        let deleteButton = $("<button>")
+            .text("DELETE RECORD")
+            .css({
+                "background": "#ef4444",
+                "color": "white"
+            });
+
+        record.append(heading, details, deleteButton);
+
+        record.css({
+            "background": "white",
+            "padding": "18px",
+            "margin": "15px 0",
+            "border-radius": "10px",
+            "border-left": "5px solid #6366f1",
+            "box-shadow": "0 3px 12px rgba(0,0,0,0.07)"
+        });
+
+        $("#emptyMessage").hide();
+
+        $("#studentList").append(record.hide());
+        record.slideDown(400);
+
+        $("#studentName, #studentEmail").val("");
+
+        showMessage("Student added successfully!", "#dcfce7", "#166534");
+
+        updateCount();
+    });
+
+    // Delete individual record
+    $("#studentList").on("click", "button", function() {
+        let record = $(this).closest(".student");
+
+        record.slideUp(400, function() {
+            $(this).remove();
+            updateCount();
+        });
+
+        showMessage("Student record deleted.", "#fef3c7", "#92400e");
+    });
+
+    // Update count
+    function updateCount() {
+        let total = $(".student").length;
+
+        $("#count").text(total);
+
+        if (total === 0) {
+            $("#emptyMessage").show();
+        }
+    }
+
+    // Feedback messages
+    function showMessage(text, background, color) {
+        $("#message")
+            .stop(true, true)
+            .text(text)
+            .css({
+                "background": background,
+                "color": color
+            })
+            .hide()
+            .fadeIn(300);
+    }
+
+    // Hide and show records
+    $("#toggleButton").click(function() {
+        $("#studentList").slideToggle(400);
+
+        if ($(this).text() === "HIDE RECORDS") {
+            $(this).text("SHOW RECORDS");
+        } else {
+            $(this).text("HIDE RECORDS");
+        }
+    });
+
+    // Clear form feedback
+    $("#studentForm").on("reset", function() {
+        showMessage("Form cleared.", "#e0e7ff", "#3730a3");
+    });
+
+});
+</script>
+
+</body>
+</html>

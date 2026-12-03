@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details Using AJAX</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef2ff;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: navy;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .employee {
+            background-color: white;
+            padding: 15px;
+            margin: 15px auto;
+            width: 350px;
+            border-radius: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Employee Details</h1>
+
+    <button id="load">Load Employees</button>
+
+    <div id="result"></div>
+
+    <script>
+
+        $(document).ready(function() {
+
+            $("#load").click(function() {
+
+                $("#result").html("Loading employee details...");
+
+                // AJAX request to REST API
+                $.getJSON("https://dummyjson.com/users?limit=5",
+                    function(data) {
+
+                        $("#result").html("");
+
+                        $.each(data.users, function(index, employee) {
+
+                            var details = $("<div>").addClass("employee");
+
+                            $("<h3>")
+                                .text(employee.firstName + " " + employee.lastName)
+                                .appendTo(details);
+
+                            $("<p>")
+                                .text("Email: " + employee.email)
+                                .appendTo(details);
+
+                            $("<p>")
+                                .text("Company: " + employee.company.name)
+                                .appendTo(details);
+
+                            $("#result").append(details);
+
+                        });
+
+                    }
+                ).fail(function() {
+
+                    $("#result").text("Unable to load employee details.");
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

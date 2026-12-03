@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic To-Do List</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef2ff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: navy;
+        }
+
+        input {
+            padding: 10px;
+            width: 220px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        li {
+            background-color: white;
+            padding: 12px;
+            margin: 10px auto;
+            width: 300px;
+            list-style: none;
+            border-radius: 5px;
+        }
+
+        .delete {
+            background-color: red;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My To-Do List</h1>
+
+    <input type="text" id="task" placeholder="Enter a task">
+
+    <button id="add">Add Task</button>
+
+    <ul id="todoList"></ul>
+
+    <script>
+
+        $(document).ready(function() {
+
+            // Add Task
+            $("#add").click(function() {
+
+                var task = $("#task").val();
+
+                if(task.trim() != "") {
+
+                    var item = $("<li>");
+
+                    $("<span>").text(task).appendTo(item);
+
+                    $("<button>")
+                        .text("Delete")
+                        .addClass("delete")
+                        .appendTo(item);
+
+                    $("#todoList").append(item);
+
+                    $("#task").val("");
+                }
+                else {
+                    alert("Please enter a task!");
+                }
+
+            });
+
+            // Delete Task
+            $("#todoList").on("click", ".delete", function() {
+
+                $(this).parent().remove();
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

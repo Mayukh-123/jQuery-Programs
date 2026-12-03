@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sports Items Listing</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #31e3dd;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #174ea6;
+        }
+
+        #sportsItems {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .item {
+            background: white;
+            width: 220px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .item img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+        }
+
+        .price {
+            color: #174ea6;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Sports Items Collection</h2>
+    <p>Explore our sports products</p>
+
+    <div id="sportsItems">Loading sports items...</div>
+
+    <script>
+        $(document).ready(function() {
+
+            $.getJSON("https://dummyjson.com/products/category/sports-accessories",
+                function(data) {
+
+                    $("#sportsItems").empty();
+
+                    $.each(data.products, function(index, product) {
+
+                        let item = $("<div>").addClass("item");
+
+                        $("<img>")
+                            .attr("src", product.thumbnail)
+                            .attr("alt", product.title)
+                            .appendTo(item);
+
+                        $("<h3>")
+                            .text(product.title)
+                            .appendTo(item);
+
+                        $("<p>")
+                            .text(product.description)
+                            .appendTo(item);
+
+                        $("<p>")
+                            .addClass("price")
+                            .text("Price: $" + product.price)
+                            .appendTo(item);
+
+                        item.appendTo("#sportsItems");
+                    });
+                }
+            ).fail(function() {
+                $("#sportsItems").text("Unable to load sports items.");
+            });
+
+        });
+    </script>
+
+</body>
+</html>

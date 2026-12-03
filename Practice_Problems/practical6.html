@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef2ff;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: navy;
+        }
+
+        form {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #message {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Registration Form</h1>
+
+    <form id="registration">
+
+        <input type="text" id="name" placeholder="Student Name">
+
+        <input type="email" id="email" placeholder="Email Address">
+
+        <input type="text" id="roll" placeholder="Roll Number">
+
+        <select id="department">
+            <option value="">Select Department</option>
+            <option>Computer Engineering</option>
+            <option>Information Technology</option>
+            <option>Mechanical</option>
+            <option>Electronics</option>
+        </select>
+
+        <br>
+
+        <button type="submit">Register</button>
+
+        <p id="message"></p>
+
+    </form>
+
+    <script>
+
+        $(document).ready(function() {
+
+            $("#registration").submit(function(event) {
+
+                event.preventDefault();
+
+                var name = $("#name").val().trim();
+                var email = $("#email").val().trim();
+                var roll = $("#roll").val().trim();
+                var department = $("#department").val();
+
+                if(name == "" || email == "" ||
+                   roll == "" || department == "") {
+
+                    $("#message")
+                        .css("color", "red")
+                        .text("Please fill all the fields!");
+
+                }
+                else {
+
+                    $("#message")
+                        .css("color", "green")
+                        .text("Registration Successful!");
+
+                    $("#registration")[0].reset();
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

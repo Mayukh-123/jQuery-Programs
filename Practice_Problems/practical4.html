@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Traversing</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef2ff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: navy;
+        }
+
+        ul {
+            background-color: white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        li {
+            list-style: none;
+            padding: 12px;
+            margin: 8px;
+            background-color: #e0e7ff;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .parent {
+            background-color: #fde68a;
+        }
+
+        .sibling {
+            background-color: #bbf7d0;
+        }
+
+        .selected {
+            background-color: #93c5fd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>DOM Traversing Example</h1>
+
+    <p>Click any item to highlight its parent and siblings.</p>
+
+    <ul id="subjects">
+
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>jQuery</li>
+        <li>AJAX</li>
+
+    </ul>
+
+    <script>
+
+        $(document).ready(function() {
+
+            $("#subjects li").click(function() {
+
+                // Remove previous highlights
+                $("#subjects").removeClass("parent");
+                $("#subjects li").removeClass("sibling selected");
+
+                // Highlight selected element
+                $(this).addClass("selected");
+
+                // Highlight parent
+                $(this).parent().addClass("parent");
+
+                // Highlight siblings
+                $(this).siblings().addClass("sibling");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
